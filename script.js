@@ -51,8 +51,8 @@ function updateCountdown() {
     const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
 
-    // Validasi aturan: Hanya tampil jika masuk H-14 acara
-    if (days <=08 && timeDifference > 0) {
+    // Validasi aturan: Hanya tampil jika masuk H-8 acara
+    if (days <=8 && timeDifference > 0) {
         countdownWrapper.innerHTML = `
             <div class="countdown-container">
                 <div class="countdown-box">
