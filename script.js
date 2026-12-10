@@ -37,7 +37,7 @@ audio.addEventListener('timeupdate', function() {
     }
 });
 // ==========================================
-// 2. LOGIKA COUNTDOWN TIMER (H-14 TARGET)
+// 2. LOGIKA COUNTDOWN TIMER (H-8 TARGET)
 // ==========================================
 const targetWeddingDate = new Date("Desember 18, 2026 08:00:00").getTime();
 const countdownWrapper = document.getElementById('countdownWrapper');
@@ -52,7 +52,7 @@ function updateCountdown() {
     const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
 
     // Validasi aturan: Hanya tampil jika masuk H-14 acara
-    if (days <=8 && timeDifference > 0) {
+    if (days <=08 && timeDifference > 0) {
         countdownWrapper.innerHTML = `
             <div class="countdown-container">
                 <div class="countdown-box">
