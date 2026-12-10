@@ -37,22 +37,30 @@ audio.addEventListener('timeupdate', function() {
     }
 });
 // ==========================================
-// 2. LOGIKA COUNTDOWN TIMER (H-8 TARGET)
+// 2. LOGIKA COUNTDOWN TIMER
 // ==========================================
-const targetWeddingDate = new Date("Desember 18, 2026 08:00:00").getTime();
+const targetWeddingDate = new Date('2026-12-18T08:00:00+07:00').getTime();
 const countdownWrapper = document.getElementById('countdownWrapper');
 
 function updateCountdown() {
+    if (!countdownWrapper) return;
+
     const now = new Date().getTime();
-    const timeDifference = targetWeddingDate - now;
+    const timeDifference = Math.max(0, targetWeddingDate - now);
+
+    const countdownStartDate = new Date(2026, 11, 10, 8, 0, 0).getTime();
+
+    if (now < countdownStartDate) {
+        countdownWrapper.innerHTML = `<p class="countdown-pre-text">~ Menuju Hari Bahagia ~</p>`;
+        return;
+    }
 
     const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
     const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
 
-    // Validasi aturan: Hanya tampil jika masuk H-8 acara
-    if (days <=8 && timeDifference > 0) {
+    if (timeDifference > 0) {
         countdownWrapper.innerHTML = `
             <div class="countdown-container">
                 <div class="countdown-box">
@@ -73,10 +81,8 @@ function updateCountdown() {
                 </div>
             </div>
         `;
-    } else if (timeDifference <= 0) {
-        countdownWrapper.innerHTML = `<p class="countdown-pre-text">Acara Sedang Berlangsung / Selesai</p>`;
     } else {
-        countdownWrapper.innerHTML = `<p class="countdown-pre-text">~ Menuju Hari Bahagia ~</p>`;
+        countdownWrapper.innerHTML = `<p class="countdown-pre-text">Acara Sedang Berlangsung / Selesai</p>`;
     }
 }
 
